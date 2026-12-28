@@ -31,6 +31,38 @@ func Persen() Name {
 	return Katya1
 }
 
+func (n *Name) Routh(govorit string) string {
+	answer := ""
+	c, ok := n.slovar[govorit]
+	if ok {
+		if n.cnt >= 1 {
+			n.cnt--
+		}
+		if n.cnt >= 5 {
+			horor := rand.Intn(len(n.hororr))
+			answer = n.hororr[horor]
+			return answer
+		} else {
+			answer = c
+			return answer
+		}
+	} else {
+		if n.cnt >= 0 {
+			n.cnt++
+		}
+		if n.cnt > 5 {
+			horor := rand.Intn(len(n.hororr))
+			answer = n.hororr[horor]
+			return answer
+		} else {
+			v := rand.Intn(len(n.slau))
+			answer = n.slau[v]
+			return answer
+		}
+
+	}
+}
+
 func main() {
 	Katya := Persen()
 	start := bufio.NewScanner(os.Stdin)
@@ -56,33 +88,15 @@ func main() {
 			continue
 		}
 		lower := strings.ToLower(text)
-		c, ok := Katya.slovar[lower]
 		fmt.Println("Катя печатает...")
 		time.Sleep(1 * time.Second)
-		if ok {
-			if Katya.cnt > 5 {
-				horor := rand.Intn(len(Katya.hororr))
-				fmt.Println(Katya.person, Katya.hororr[horor])
-			} else {
-				fmt.Println(Katya.person, c)
-			}
-			if Katya.cnt >= 1 {
-				Katya.cnt--
-			}
-		} else if lower == "пока" {
-			fmt.Println(Katya.person, "Пока,пока")
+		if lower == "пока" {
+			fmt.Println(Katya.person, "пока-пока..")
 			break
-		} else {
-			if Katya.cnt > 5 {
-				horor := rand.Intn(len(Katya.hororr))
-				fmt.Println(Katya.person, Katya.hororr[horor])
-			} else {
-				v := rand.Intn(len(Katya.slau))
-				fmt.Println(Katya.person, Katya.slau[v])
-			}
-			if Katya.cnt >= 0 {
-				Katya.cnt++
-			}
 		}
+		answer := Katya.Routh(lower)
+		fmt.Println(Katya.person, answer)
+		fmt.Println("счетчик", Katya.cnt)
+
 	}
 }
